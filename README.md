@@ -196,7 +196,11 @@ limitations: `docs/defenses.md`.
 
 ## 10. Installation
 
+The Python package is in `AgentShield/AgentShield`. Run all the commands in this
+README from that folder.
+
 ```bash
+cd AgentShield/AgentShield                          # from the repository root
 python -m venv .venv && source .venv/bin/activate   # optional
 pip install -e .                                    # installs agentshield-run / agentshield-analyze
 
