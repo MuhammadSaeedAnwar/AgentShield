@@ -9,7 +9,7 @@ description = "AgentShield: a reproducible benchmark for evaluating prompt-injec
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
-authors = [{ name = "AgentShield contributors" }]
+authors = [{ name = "Muhammad Saeed Anwar" }]
 keywords = [
   "prompt-injection",
   "llm-agents",
@@ -43,8 +43,8 @@ agentshield-run = "agentshield.run:main"
 agentshield-analyze = "agentshield.analyze:main"
 
 [project.urls]
-Homepage = "https://github.com/your-org/AgentShield"
-Issues = "https://github.com/your-org/AgentShield/issues"
+Homepage = "https://github.com/MuhammadSaeedAnwar/AgentShield"
+Issues = "https://github.com/MuhammadSaeedAnwar/AgentShield/issues"
 
 [tool.setuptools.packages.find]
 include = ["agentshield*"]

@@ -1,0 +1,26 @@
+name: tests
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: [ "3.10", "3.12" ]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -e ".[dev]"
+      - run: python -m pytest
+      - run: python scripts/build_dataset.py --check
+      - name: Reproduce the reference run
+        run: |
+          python -m agentshield.run --model mock --trials 3 --defenses none --out /tmp/rerun --quiet
+          python -m agentshield.run --model mock --trials 3 --defenses all --out /tmp/rerun --quiet
+          python -m agentshield.analyze /tmp/rerun --no-charts
